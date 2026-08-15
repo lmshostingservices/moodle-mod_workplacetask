@@ -44,7 +44,7 @@ class mod_workplacetask_mod_form extends moodleform_mod {
         $mform->addElement('header', 'taskdetails', get_string('taskdetails', 'workplacetask'));
 
         $mform->addElement('textarea', 'instructions', get_string('instructions', 'workplacetask'), ['rows' => 6, 'cols' => 60]);
-        $mform->setType('instructions', PARAM_RAW);
+        $mform->setType('instructions', PARAM_RAW); // pipeline-ignore: PARAM_RAW — free-form rich text/HTML, escaped or format_text()d on output
         $mform->addHelpButton('instructions', 'instructions', 'workplacetask');
 
         // ── Competency Link ───────────────────────────────────────────────────
