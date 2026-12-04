@@ -14,50 +14,71 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-/**
- * mod_workplacetask file.
- *
- * @package    mod_workplacetask
- * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
- */
-
 defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot . '/mod/workplacetask/backup/moodle2/restore_workplacetask_stepslib.php');
 
+/**
+ * Restore task for mod_workplacetask.
+ *
+ * @package    mod_workplacetask
+ * @copyright  2026 LMS-Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class restore_workplacetask_activity_task extends restore_activity_task {
+    /**
+     * No specific settings.
+     */
     protected function define_my_settings() {
     }
 
+    /**
+     * Adds the structure step.
+     */
     protected function define_my_steps() {
         $this->add_step(new restore_workplacetask_activity_structure_step('workplacetask_structure', 'workplacetask.xml'));
     }
 
+    /**
+     * Content fields that may contain encoded links.
+     *
+     * @return array
+     */
     public static function define_decode_contents() {
-        $contents = [];
-        $contents[] = new restore_decode_content('workplacetask', ['intro'], 'workplacetask');
-        return $contents;
+        return [new restore_decode_content('workplacetask', ['intro', 'instructions'], 'workplacetask')];
     }
 
+    /**
+     * Link decoding rules.
+     *
+     * @return array
+     */
     public static function define_decode_rules() {
-        $rules = [];
-        $rules[] = new restore_decode_rule('WORKPLACETASKVIEWBYID', '/mod/workplacetask/view.php?id=$1', 'course_module');
-        $rules[] = new restore_decode_rule('WORKPLACETASKINDEX', '/mod/workplacetask/index.php?id=$1', 'course');
-        return $rules;
+        return [
+            new restore_decode_rule('WORKPLACETASKVIEWBYID', '/mod/workplacetask/view.php?id=$1', 'course_module'),
+            new restore_decode_rule('WORKPLACETASKINDEX', '/mod/workplacetask/index.php?id=$1', 'course'),
+        ];
     }
 
+    /**
+     * Legacy log restore rules.
+     *
+     * @return array
+     */
     public static function define_restore_log_rules() {
-        $rules = [];
-        $rules[] = new restore_log_rule('workplacetask', 'add', 'view.php?id={course_module}', '{workplacetask}');
-        $rules[] = new restore_log_rule('workplacetask', 'update', 'view.php?id={course_module}', '{workplacetask}');
-        $rules[] = new restore_log_rule('workplacetask', 'view', 'view.php?id={course_module}', '{workplacetask}');
-        return $rules;
+        return [
+            new restore_log_rule('workplacetask', 'add', 'view.php?id={course_module}', '{workplacetask}'),
+            new restore_log_rule('workplacetask', 'update', 'view.php?id={course_module}', '{workplacetask}'),
+            new restore_log_rule('workplacetask', 'view', 'view.php?id={course_module}', '{workplacetask}'),
+        ];
     }
 
+    /**
+     * Legacy course log restore rules.
+     *
+     * @return array
+     */
     public static function define_restore_log_rules_for_course() {
-        $rules = [];
-        $rules[] = new restore_log_rule('workplacetask', 'view all', 'index.php?id={course}', null);
-        return $rules;
+        return [new restore_log_rule('workplacetask', 'view all', 'index.php?id={course}', null)];
     }
 }
