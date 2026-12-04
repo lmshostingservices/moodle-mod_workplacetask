@@ -25,6 +25,7 @@ require_once($CFG->dirroot . '/mod/workplacetask/lib.php');
 require_once($CFG->libdir . '/completionlib.php');
 require_once($CFG->libdir . '/gradelib.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(api::class)]
 /**
  * Tests for the workplace task submit / sign-off lifecycle.
  *
@@ -33,7 +34,6 @@ require_once($CFG->libdir . '/gradelib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_workplacetask\local\api
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(api::class)]
 final class lib_test extends \advanced_testcase {
     /**
      * Builds a course, a teacher, a student and an activity.
