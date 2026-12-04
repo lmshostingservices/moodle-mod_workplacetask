@@ -14,33 +14,81 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+namespace mod_workplacetask\event;
+
 /**
- * mod_workplacetask file.
+ * Fired when a student submits or resubmits evidence.
  *
  * @package    mod_workplacetask
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-
-namespace mod_workplacetask\event;
-defined('MOODLE_INTERNAL') || die();
-
 class submission_submitted extends \core\event\base {
+    /**
+     * Init.
+     */
     protected function init() {
-        $this->data['crud']        = 'c';
-        $this->data['edulevel']    = self::LEVEL_PARTICIPATING;
+        $this->data['crud'] = 'c';
+        $this->data['edulevel'] = self::LEVEL_PARTICIPATING;
         $this->data['objecttable'] = 'workplacetask_submission';
     }
+
+    /**
+     * Event name.
+     *
+     * @return string
+     */
     public static function get_name() {
         return get_string('eventsubmission_submitted', 'workplacetask');
     }
+
+    /**
+     * Event description.
+     *
+     * @return string
+     */
     public function get_description() {
-        return "The user with id '{$this->userid}' submitted evidence for workplace task with course module id '{$this->contextinstanceid}'.";
+        return "The user with id '{$this->userid}' submitted evidence for the workplace task " .
+            "with course module id '{$this->contextinstanceid}'.";
     }
+
+    /**
+     * Related URL.
+     *
+     * @return \moodle_url
+     */
     public function get_url() {
         return new \moodle_url('/mod/workplacetask/view.php', ['id' => $this->contextinstanceid]);
     }
+
+    /**
+     * Validates event data.
+     */
+    protected function validate_data() {
+        parent::validate_data();
+        if (!isset($this->relateduserid)) {
+            throw new \coding_exception('The \'relateduserid\' must be set.');
+        }
+        if ($this->contextlevel != CONTEXT_MODULE) {
+            throw new \coding_exception('Context level must be CONTEXT_MODULE.');
+        }
+    }
+
+    /**
+     * Restore mapping for objectid.
+     *
+     * @return array
+     */
     public static function get_objectid_mapping() {
         return ['db' => 'workplacetask_submission', 'restore' => 'workplacetask_submission'];
+    }
+
+    /**
+     * No 'other' data to map.
+     *
+     * @return bool
+     */
+    public static function get_other_mapping() {
+        return false;
     }
 }

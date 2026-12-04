@@ -14,33 +14,50 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-/**
- * mod_workplacetask file.
- *
- * @package    mod_workplacetask
- * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
- */
-
 defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot . '/mod/workplacetask/backup/moodle2/backup_workplacetask_stepslib.php');
 
+/**
+ * Backup task for mod_workplacetask.
+ *
+ * @package    mod_workplacetask
+ * @copyright  2026 LMS-Labs
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class backup_workplacetask_activity_task extends backup_activity_task {
+    /**
+     * No specific settings.
+     */
     protected function define_my_settings() {
     }
 
+    /**
+     * Adds the structure step.
+     */
     protected function define_my_steps() {
         $this->add_step(new backup_workplacetask_activity_structure_step('workplacetask_structure', 'workplacetask.xml'));
     }
 
+    /**
+     * Encodes links to this module's pages.
+     *
+     * @param string $content
+     * @return string
+     */
     public static function encode_content_links($content) {
         global $CFG;
         $base = preg_quote($CFG->wwwroot, '/');
-        $search = '/(' . $base . '\/mod\/workplacetask\/view.php\?id=)([0-9]+)/';
-        $content = preg_replace($search, '$@WORKPLACETASKVIEWBYID*$2@$', $content);
-        $search = '/(' . $base . '\/mod\/workplacetask\/index.php\?id=)([0-9]+)/';
-        $content = preg_replace($search, '$@WORKPLACETASKINDEX*$2@$', $content);
+        $content = preg_replace(
+            '/(' . $base . '\/mod\/workplacetask\/index.php\?id\=)([0-9]+)/',
+            '$@WORKPLACETASKINDEX*$2@$',
+            $content
+        );
+        $content = preg_replace(
+            '/(' . $base . '\/mod\/workplacetask\/view.php\?id\=)([0-9]+)/',
+            '$@WORKPLACETASKVIEWBYID*$2@$',
+            $content
+        );
         return $content;
     }
 }

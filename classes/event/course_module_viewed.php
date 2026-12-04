@@ -14,18 +14,30 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+namespace mod_workplacetask\event;
+
 /**
- * mod_workplacetask file.
+ * Fired when a workplace task is viewed.
  *
  * @package    mod_workplacetask
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-
-namespace mod_workplacetask\event;
-defined('MOODLE_INTERNAL') || die();
-
 class course_module_viewed extends \core\event\course_module_viewed {
+    /**
+     * Init.
+     */
+    protected function init() {
+        $this->data['crud'] = 'r';
+        $this->data['edulevel'] = self::LEVEL_PARTICIPATING;
+        $this->data['objecttable'] = 'workplacetask';
+    }
+
+    /**
+     * Restore mapping for objectid.
+     *
+     * @return array
+     */
     public static function get_objectid_mapping() {
         return ['db' => 'workplacetask', 'restore' => 'workplacetask'];
     }
